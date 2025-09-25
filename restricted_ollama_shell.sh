@@ -39,7 +39,7 @@ while true; do
 
             if [[ -n "$prompt" ]]; then
                 # Single prompt mode
-                echo ollama run "$model" "$prompt"
+                ollama run "$model" "$prompt"
             else
                 # Conversational loop
                 echo "Entering chat with model '$model'. Type 'exit' to leave."
@@ -56,7 +56,7 @@ while true; do
                     fi
 
                     # Pipe prompt into ollama run using pseudo-TTY
-                    echo ollama run "$model" "$user_prompt"
+                    ollama run "$model" "$user_prompt"
                 done
             fi
             ;;
