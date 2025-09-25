@@ -24,7 +24,7 @@ while true; do
             if [[ -n "${args[*]}" ]]; then
                 echo "Usage: $cmd"
             else
-                $cmd
+                ollama $cmd
             fi
             ;;
 
