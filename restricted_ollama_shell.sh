@@ -3,12 +3,6 @@
 
 echo "Welcome to the Ollama Shell"
 
-# Optional: Add a check to see if the 'ollama' Docker container is running.
-if ! docker ps --format '{{.Names}}' | grep -q '^ollama$'; then
-    echo "Error: 'ollama' Docker container is not running."
-    exit 1
-fi
-
 while true; do
     # Print the prompt without a newline
     echo -n "ollama> "
