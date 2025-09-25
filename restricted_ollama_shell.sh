@@ -46,7 +46,7 @@ while true; do
             if [[ -n "$args" ]]; then
                 # Reconstruct the arguments string from the array elements
                 # This ensures multi-word prompts are passed correctly
-                stdbuf -oL ollama run "$args"
+                script -q -c "ollama run $args" /dev/null
             else
                 echo "Usage: run <model_name>"
             fi
