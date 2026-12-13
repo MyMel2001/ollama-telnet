@@ -39,7 +39,7 @@ while true; do
 
             if [[ -n "$prompt" ]]; then
                 # Single prompt mode
-                ollama run "$model" "$prompt"
+                sudo docker exec -it ollama-nvidia ollama run "$model" "$prompt"
             else
                 # Conversational loop
                 echo "Entering chat with model '$model'. Type 'exit' to leave."
@@ -55,8 +55,8 @@ while true; do
                         break
                     fi
 
-                    # Pipe prompt into ollama run using pseudo-TTY
-                    ollama run "$model" "$user_prompt"
+                    # Pipe prompt into sudo docker exec -it ollama-nvidia ollama run using pseudo-TTY
+                    sudo docker exec -it ollama-nvidia ollama run "$model" "$user_prompt"
                 done
             fi
             ;;
